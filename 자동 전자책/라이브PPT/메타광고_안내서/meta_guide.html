@@ -1,0 +1,226 @@
+<title>메타 광고 직접 올리기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 한 칼럼 안내서: 큰 글씨, 단계마다 번호 + 누르면 완료 표시 (40~60대가 휴대폰으로 따라 하기) */
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#18202b; --ink2:#4a5566; --line:#dde2ea;
+  --accent:#1f5fbf; --accent-soft:#e7effb; --ok:#1d7a4a; --ok-soft:#e5f4ec; --warn:#a6461b; --warn-soft:#fbeee6;
+  --head:"IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#11161d;--card:#1a212b;--ink:#eef2f7;--ink2:#a9b4c3;--line:#2b3542;--accent:#7fb0ff;--accent-soft:#1d2c44;--ok:#6fd39f;--ok-soft:#163327;--warn:#ffab80;--warn-soft:#3a2418;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161d;--card:#1a212b;--ink:#eef2f7;--ink2:#a9b4c3;--line:#2b3542;--accent:#7fb0ff;--accent-soft:#1d2c44;--ok:#6fd39f;--ok-soft:#163327;--warn:#ffab80;--warn-soft:#3a2418;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 72px;display:flex;flex-direction:column;gap:22px}
+h1{font-family:var(--head);font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0;text-wrap:balance}
+h2{font-family:var(--head);font-size:22px;line-height:1.4;margin:0;text-wrap:balance}
+p{margin:0}
+.lede{color:var(--ink2);font-size:17px}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.box.ok{background:var(--ok-soft);border-color:transparent}
+.box.warn{background:var(--warn-soft);border-color:transparent}
+.box.warn h2{color:var(--warn)}
+.box.ok h2{color:var(--ok)}
+ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.prep li b{color:var(--ink)}
+.steps{display:flex;flex-direction:column;gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px}
+.step .n{grid-row:span 3;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--card);font-family:var(--head);font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.step h3{font-family:var(--head);font-size:19px;margin:0;line-height:1.45;padding-top:8px}
+.step .body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.step .body ul{gap:4px}
+.k{display:inline-block;padding:0 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:700;white-space:nowrap}
+.tip{font-size:15px;color:var(--ink2);border-left:3px solid var(--accent);padding-left:10px}
+.done{justify-self:start;margin-top:6px;font:inherit;font-size:15px;font-weight:700;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);cursor:pointer}
+.done[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.step.is-done{border-color:var(--ok)}
+.step.is-done .n{background:var(--ok)}
+.done:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.url{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:6px;user-select:all}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+.tw{overflow-x:auto}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink2);font-size:14px;font-weight:700}
+td:first-child{font-weight:700;white-space:nowrap}
+.foot{font-size:14px;color:var(--ink2)}
+.progress{font-size:15px;color:var(--ink2);font-weight:700}
+@media (max-width:420px){.step{grid-template-columns:36px minmax(0,1fr)}.step .n{width:36px;height:36px;font-size:17px}}
+@media print{.done,.progress{display:none}.step,.box{break-inside:avoid}}
+</style>
+
+<main class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <span class="tag">전자책 광고 실습</span>
+    <h1>메타 광고 직접 올리기</h1>
+    <p class="lede">페이스북·인스타그램에 내 전자책 광고를 내는 방법이에요. 광고 관리자에서 아래 순서대로 누르면 돼요. 처음 한 번만 하면 다음부터는 3번부터 하면 돼요.</p>
+    <p class="foot">메타 화면은 자주 바뀌어서 버튼 이름이 조금 다를 수 있어요. 비슷한 이름을 찾아 누르면 돼요.</p>
+  </header>
+
+  <section class="box prep" aria-labelledby="prepH">
+    <h2 id="prepH">시작 전에 준비할 것</h2>
+    <ul>
+      <li><b>페이스북 계정</b>과 <b>페이스북 페이지</b> (광고는 개인 계정이 아니라 페이지 이름으로 나가요)</li>
+      <li><b>인스타그램 계정</b> (있으면 페이지에 연결해 두기, 없어도 광고는 돼요)</li>
+      <li><b>결제할 카드</b></li>
+      <li><b>광고 이미지</b> 세로 4:5 (1080×1350) · 생성기 '광고 소재' 탭에서 받은 이미지</li>
+      <li><b>광고 문구</b> (생성기 '광고 소재' 탭의 문구를 복사해 두기)</li>
+      <li><b>판매 링크</b> (크레킷 딜 주소, 메모장에 복사해 두기)</li>
+    </ul>
+  </section>
+
+  <div class="progress" id="progress" aria-live="polite">0 / 8 단계 완료</div>
+
+  <ol class="steps" style="list-style:none;margin:0;padding:0">
+    <li class="step" data-step="1">
+      <span class="n">1</span><h3>광고 관리자 열기</h3>
+      <div class="body">
+        <p>컴퓨터 크롬에서 아래 주소로 들어가 페이스북으로 로그인해요.</p>
+        <p><span class="url">adsmanager.facebook.com</span></p>
+        <p class="tip">휴대폰보다 컴퓨터가 훨씬 쉬워요. 휴대폰이면 'Meta Ads Manager' 앱을 써요.</p>
+        <button class="done" type="button" aria-pressed="false">했어요</button>
+      </div>
+    </li>
+    <li class="step" data-step="2">
+      <span class="n">2</span><h3>카드 등록하기 (처음 한 번만)</h3>
+      <div class="body">
+        <p>왼쪽 메뉴 아래쪽의 <span class="k">청구 및 결제</span>(또는 <span class="k">결제 설정</span>)에서 <span class="k">결제 수단 추가</span>를 눌러 카드를 넣어요.</p>
+        <p class="tip">카드가 없으면 광고를 다 만들어도 마지막에 게시가 안 돼요.</p>
+        <button class="done" type="button" aria-pressed="false">했어요</button>
+      </div>
+    </li>
+    <li class="step" data-step="3">
+      <span class="n">3</span><h3>초록색 '만들기' 누르고 목표 고르기</h3>
+      <div class="body">
+        <p>왼쪽 위 초록색 <span class="k">+ 만들기</span>를 누르면 목표를 고르는 창이 떠요.</p>
+        <ul>
+          <li>처음이면 <span class="k">트래픽</span>을 골라요. 판매 링크로 사람을 보내는 목표예요.</li>
+          <li><span class="k">판매</span> 목표는 판매 페이지에 메타 픽셀이 연결돼 있어야 제대로 돌아가요. 픽셀을 연결한 뒤에 써요.</li>
+        </ul>
+        <p><span class="k">계속</span>을 눌러요. 캠페인 이름은 "책 제목_첫 광고"처럼 알아보기 쉽게 적어요.</p>
+        <button class="done" type="button" aria-pressed="false">했어요</button>
+      </div>
+    </li>
+    <li class="step" data-step="4">
+      <span class="n">4</span><h3>예산 정하기</h3>
+      <div class="body">
+        <p><span class="k">일일 예산</span>에 하루 쓸 돈을 적어요. 처음에는 <b>하루 1만 원</b>으로 시작해요.</p>
+        <p class="tip">처음 3일은 메타가 누구에게 보여 줄지 배우는 기간이에요. 3일은 끄지 말고 지켜봐요.</p>
+        <button class="done" type="button" aria-pressed="false">했어요</button>
+      </div>
+    </li>
+    <li class="step" data-step="5">
+      <span class="n">5</span><h3>누구에게 보일지 정하기 (광고 세트)</h3>
+      <div class="body">
+        <ul>
+          <li>전환 위치: <span class="k">웹사이트</span></li>
+          <li>지역: <span class="k">대한민국</span></li>
+          <li>나이: 내 책 독자 나이 (예: 30~55세). 성별도 정해져 있으면 고르기</li>
+          <li>노출 위치: <span class="k">Advantage+ 노출 위치</span> 그대로 두기 (메타가 알아서 페이스북·인스타에 나눠 보여 줘요)</li>
+        </ul>
+        <p class="tip">관심사를 너무 많이 넣지 마세요. 처음에는 지역·나이만 정하고 메타 추천 그대로 두는 게 보통 더 잘 돼요.</p>
+        <button class="done" type="button" aria-pressed="false">했어요</button>
+      </div>
+    </li>
+    <li class="step" data-step="6">
+      <span class="n">6</span><h3>광고 만들기: 이미지·문구·링크 넣기</h3>
+      <div class="body">
+        <ul>
+          <li>페이스북 페이지와 인스타그램 계정을 골라요.</li>
+          <li>형식: <span class="k">단일 이미지 또는 동영상</span></li>
+          <li><span class="k">미디어 추가</span> → <span class="k">이미지 추가</span> → 생성기에서 받은 광고 이미지 올리기</li>
+          <li><b>기본 문구</b>: 광고 본문 (생성기 문구 붙여넣기)</li>
+          <li><b>제목</b>: 책 제목이나 한 줄 약속</li>
+          <li><b>행동 유도</b>: <span class="k">더 알아보기</span></li>
+          <li><b>웹사이트 URL</b>: 크레킷 딜 주소 붙여넣기</li>
+        </ul>
+        <button class="done" type="button" aria-pressed="false">했어요</button>
+      </div>
+    </li>
+    <li class="step" data-step="7">
+      <span class="n">7</span><h3>미리보기 확인하고 '게시'</h3>
+      <div class="body">
+        <p>오른쪽 미리보기에서 인스타·페이스북에 어떻게 보이는지 확인해요. 링크를 한 번 눌러 판매 페이지가 열리는지도 봐요. 괜찮으면 오른쪽 아래 <span class="k">게시</span>를 눌러요.</p>
+        <p class="tip">게시하면 메타가 광고를 검토해요. 보통 몇 시간, 길면 하루쯤 걸려요. 상태가 '검토 중'이면 기다리면 돼요.</p>
+        <button class="done" type="button" aria-pressed="false">했어요</button>
+      </div>
+    </li>
+    <li class="step" data-step="8">
+      <span class="n">8</span><h3>광고가 켜졌는지 확인하기</h3>
+      <div class="body">
+        <p>광고 관리자 첫 화면에서 상태가 <span class="k">게재 중</span>이면 성공이에요. 다음 날부터 아래 숫자를 봐요.</p>
+        <div class="tw"><table>
+          <thead><tr><th>숫자 이름</th><th>뜻</th></tr></thead>
+          <tbody>
+            <tr><td>노출</td><td>광고가 화면에 보인 횟수</td></tr>
+            <tr><td>링크 클릭</td><td>광고를 눌러 판매 페이지로 간 사람 수</td></tr>
+            <tr><td>CTR(링크 클릭률)</td><td>본 사람 중 누른 사람 비율. 높을수록 이미지·문구가 잘 먹힌 것</td></tr>
+            <tr><td>링크 클릭당 비용</td><td>한 사람을 판매 페이지로 보내는 데 든 돈</td></tr>
+          </tbody>
+        </table></div>
+        <p class="tip">광고를 끄고 싶으면 광고 이름 왼쪽의 파란 스위치를 눌러 끄면 돼요. 바로 멈춰요.</p>
+        <button class="done" type="button" aria-pressed="false">했어요</button>
+      </div>
+    </li>
+  </ol>
+
+  <section class="box warn" aria-labelledby="noH">
+    <h2 id="noH">이런 문구는 광고가 거절돼요</h2>
+    <ul>
+      <li><b>보는 사람을 콕 집어 단정하는 말</b>: "당신 우울하죠?", "자존감 낮은 당신" (메타는 건강·성격 같은 개인 특성을 단정하는 문구를 막아요) → "이런 날이 반복된다면" 처럼 바꾸기</li>
+      <li><b>효과 보장</b>: "100% 바뀝니다", "무조건 성공", "한 달 만에 인생 역전"</li>
+      <li><b>지어낸 숫자·후기</b>: 받지 않은 후기, 확인 안 된 판매량</li>
+      <li><b>광고와 판매 페이지 내용이 다를 때</b>: 광고에서 약속한 것이 판매 페이지에 없으면 거절될 수 있어요</li>
+    </ul>
+  </section>
+
+  <section class="box" aria-labelledby="stuckH">
+    <h2 id="stuckH">막혔을 때</h2>
+    <div class="tw"><table>
+      <thead><tr><th>이런 일이 생기면</th><th>이렇게 해요</th></tr></thead>
+      <tbody>
+        <tr><td>게시가 안 눌려요</td><td>빨간 글씨로 표시된 칸이 있는지 위로 올려 확인해요. 대부분 결제 수단이나 웹사이트 주소가 비어 있어요.</td></tr>
+        <tr><td>광고가 거절됐어요</td><td>광고 옆 '거절됨'을 누르면 이유가 나와요. 위 '거절되는 문구'를 고쳐 다시 게시하거나 '검토 요청'을 눌러요.</td></tr>
+        <tr><td>페이지가 안 보여요</td><td>페이스북에서 페이지를 먼저 만들고 광고 관리자를 새로고침해요.</td></tr>
+        <tr><td>결제가 실패했어요</td><td>청구 및 결제에서 카드를 다시 등록하거나 다른 카드를 넣어요. 해외 결제가 막힌 카드면 카드사에 해외 결제를 열어 달라고 해요.</td></tr>
+        <tr><td>광고 계정이 제한됐어요</td><td>혼자 고치려 하지 말고 화면 캡처를 강사에게 보내 주세요.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="box ok" aria-labelledby="okH">
+    <h2 id="okH">오늘 목표</h2>
+    <p>광고가 <b>'게재 중'</b>이 되면 오늘 실습은 성공이에요. 판매는 바로 안 나와도 괜찮아요. 3일 뒤 링크 클릭 숫자를 보고 이미지와 문구를 바꿔 보는 것까지가 이번 주 숙제예요.</p>
+  </section>
+
+  <p class="foot">'했어요'를 누르면 이 기기에서만 표시가 남아요. 막힌 단계의 번호를 단톡방에 알려 주시면 그 단계부터 같이 볼게요.</p>
+</main>
+
+<script>
+(function(){
+  var KEY = "meta-guide-done";
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+  var steps = document.querySelectorAll(".step");
+  function paint(){
+    var n = 0;
+    steps.forEach(function(s){
+      var on = !!done[s.dataset.step]; if (on) n++;
+      s.classList.toggle("is-done", on);
+      var b = s.querySelector(".done"); b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "완료 ✓" : "했어요";
+    });
+    document.getElementById("progress").textContent = n + " / " + steps.length + " 단계 완료";
+  }
+  steps.forEach(function(s){
+    s.querySelector(".done").addEventListener("click", function(){
+      done[s.dataset.step] = !done[s.dataset.step];
+      try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
