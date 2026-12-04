@@ -1,0 +1,259 @@
+<title>연습용 생성기 시작 안내</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE everyday: 40~50대 수강생이 휴대폰으로 보고 따라 하는 안내서
+   IDEA 학원에서 나눠 주는 한 장짜리 따라하기 종이: 큰 빨간 번호, 화면 그림에 빨간 동그라미
+   PICTURE 단계마다 단순하게 그린 화면 그림, 누를 곳에 빨간 동그라미와 화살표
+   COLOUR 흰 바탕, 검정 글씨, 빨강 #e0262b 하나만 강조
+   TYPE Black Han Sans(제목·번호) + Noto Sans KR(본문)
+   LAYOUT 위에 6단계 띠, 아래로 단계 카드. 넓은 화면은 글 왼쪽·그림 오른쪽, 폰은 글 위·그림 아래 */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--soft:#444;--faint:#777;--line:#e4e4e4;--red:#e0262b;--redw:#fdecec;--paper:#f6f6f6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding-block:clamp(28px,5vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,.num,.imp{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400}
+h1{font-size:clamp(34px,7vw,54px);line-height:1.12;letter-spacing:-.02em;margin:0 0 14px}
+h1 b{color:var(--red);font-weight:400}
+.lead{font-size:19px;color:var(--soft);margin:0 0 6px}
+.small{font-size:14px;color:var(--faint);margin:6px 0 0}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:26px}
+.strip a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:10px 4px;font-weight:700;font-size:14px;text-align:center;line-height:1.3}
+.strip a span{font-family:"Black Han Sans",sans-serif;font-size:26px;color:var(--red);line-height:1}
+@media(max-width:600px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,4vw,44px);align-items:start;padding-block:34px;border-top:3px solid var(--ink)}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.num{flex:none;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px}
+h2{font-size:clamp(26px,5vw,34px);line-height:1.2;margin:0}
+ol.do{margin:6px 0 0;padding-left:1.3em}
+ol.do li{margin:8px 0}
+.imp{color:var(--red);font-size:1.08em}
+.tip{margin-top:14px;border-left:5px solid var(--red);background:var(--redw);padding:12px 16px;border-radius:0 10px 10px 0;font-size:17px}
+.tip b{color:var(--red)}
+/* 화면 그림 */
+.scr{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.bar{display:flex;align-items:center;gap:8px;background:var(--paper);border-bottom:2px solid var(--ink);padding:9px 12px;font-size:14px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#cfcfcf;flex:none}
+.url{flex:1;background:#fff;border:1px solid #ccc;border-radius:20px;padding:3px 12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body{padding:16px;position:relative;min-height:220px}
+.btnm{display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:10px;padding:8px 14px;font-weight:700;font-size:16px;background:#fff;color:var(--ink);white-space:nowrap}
+.btnm.dark{background:var(--ink);color:#fff}
+.hit{position:relative;outline:4px solid var(--red);outline-offset:5px;border-radius:12px}
+.hit::after{content:attr(data-say);position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 14px);background:var(--red);color:#fff;font-size:14px;font-weight:700;padding:4px 10px;border-radius:8px;white-space:nowrap}
+.side{display:flex;flex-direction:column;gap:10px;width:46%;border-right:2px dashed var(--line);padding-right:12px;min-height:200px;justify-content:space-between}
+.row{display:flex;gap:14px}
+.ln{height:10px;border-radius:5px;background:#e9e9e9}
+.me{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.me u{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.menu{border:2px solid var(--ink);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;font-size:15px;background:#fff}
+.menu div{padding:4px 8px;border-radius:6px}
+.plan{flex:1;border:2px solid var(--ink);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.plan .imp{font-size:26px;line-height:1}
+.dlg{max-width:300px;margin:18px auto 30px;border:2px solid var(--ink);border-radius:14px;padding:16px;text-align:center;background:#fff;box-shadow:0 10px 0 rgba(0,0,0,.08)}
+.dlg p{margin:0 0 14px;font-weight:700;font-size:16px}
+.dlg .row{justify-content:center}
+.tgl{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;font-weight:700;font-size:16px}
+.sw{width:52px;height:30px;border-radius:15px;background:var(--red);position:relative;flex:none}
+.sw::after{content:"";position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 6px}
+.tabs div{border:2px solid var(--ink);border-radius:10px;padding:8px 6px;font-size:14px;font-weight:700;line-height:1.3}
+.tabs div span{display:block;font-family:"Black Han Sans",sans-serif;color:var(--red);font-size:18px}
+.tabs div.lock{border-style:dashed;color:#aaa}
+.tabs div.lock span{color:#bbb}
+.flow{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.flow li{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.flow li:last-child{border-bottom:0}
+.flow .k{font-family:"Black Han Sans",sans-serif;font-size:26px;color:var(--red);line-height:1.2}
+.flow b{display:block}
+.flow ul{margin:0;padding:0}
+.link{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:3px solid var(--red);border-radius:14px;padding:14px;margin-top:14px;background:#fff}
+.link code{flex:1 1 220px;font:700 16px/1.4 "Noto Sans KR",sans-serif;overflow-wrap:anywhere;color:var(--ink)}
+.link button{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:10px;padding:10px 16px;background:var(--red);color:#fff;cursor:pointer;min-height:44px}
+.link button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}}
+.fact{border:2px solid var(--ink);border-radius:14px;padding:16px}
+.fact h3{margin:0 0 6px;font-size:19px}
+.fact p{margin:0;color:var(--soft);font-size:17px}
+.end{border-top:3px solid var(--ink);text-align:center}
+.end p{font-family:"Black Han Sans",sans-serif;font-size:clamp(26px,5vw,36px);line-height:1.3;margin:0}
+.end p b{color:var(--red);font-weight:400}
+</style>
+
+<section class="band">
+  <div class="wrap">
+    <h1>연습용 전자책 생성기<br><b>6단계</b>만 따라오세요</h1>
+    <p class="lead">클로드를 한 번도 안 써 보셨어도 괜찮아요. 위에서부터 순서대로 하시면 돼요.</p>
+    <p class="lead"><b>PC(노트북) 크롬</b>으로 하시는 게 가장 편해요. 휴대폰도 되지만 화면이 작아서 헷갈려요.</p>
+    <p class="small">그림은 이해를 돕는 예시예요. 실제 화면과 글자나 위치가 조금 다를 수 있어요.</p>
+    <nav class="strip" aria-label="단계 바로가기">
+      <a href="#s1"><span>1</span>가입</a>
+      <a href="#s2"><span>2</span>프로 구독</a>
+      <a href="#s3"><span>3</span>내 계정에 복사</a>
+      <a href="#s4"><span>4</span>허용 누르기</a>
+      <a href="#s5"><span>5</span>01→05 순서</a>
+      <a href="#s6"><span>6</span>알아 둘 것</a>
+    </nav>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+
+    <article class="step" id="s1">
+      <div>
+        <div class="head"><div class="num">1</div><h2>클로드 가입하기</h2></div>
+        <ol class="do">
+          <li>크롬을 열고 주소창에 <span class="imp">claude.ai</span> 를 쳐요.</li>
+          <li><span class="imp">구글 계정으로 계속하기</span>를 눌러요.</li>
+          <li>내 구글 계정을 고르면 가입 끝이에요.</li>
+        </ol>
+      </div>
+      <div class="scr" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><div class="url">claude.ai</div></div>
+        <div class="body" style="text-align:center;padding-top:26px">
+          <div style="font-weight:900;font-size:22px;margin-bottom:6px">로그인 / 가입</div>
+          <div class="ln" style="width:60%;margin:0 auto 22px"></div>
+          <span class="btnm hit" data-say="여기를 눌러요">G 구글 계정으로 계속하기</span>
+          <div class="ln" style="width:70%;margin:62px auto 0"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step" id="s2">
+      <div>
+        <div class="head"><div class="num">2</div><h2>프로(Pro) 구독하기</h2></div>
+        <ol class="do">
+          <li>왼쪽 아래 <span class="imp">내 이름</span>을 눌러요.</li>
+          <li><span class="imp">업그레이드(Upgrade)</span>를 눌러요.</li>
+          <li><span class="imp">Pro</span>를 고르고 카드로 결제해요.</li>
+        </ol>
+        <div class="tip">한 달 <b>20달러(부가세 별도)</b>, 우리 돈으로 <b>3만 원대</b>예요.<br>결제 화면에 나오는 금액을 꼭 확인하세요.</div>
+        <div class="tip">연습이 끝나면 <b>언제든 해지</b>할 수 있어요.<br>내 이름 → 설정 → 결제에서 구독 취소</div>
+      </div>
+      <div class="scr" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><div class="url">claude.ai</div></div>
+        <div class="body row">
+          <div class="side">
+            <div style="display:flex;flex-direction:column;gap:10px"><div class="ln" style="width:80%"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:70%"></div></div>
+            <div class="menu" style="margin-bottom:34px"><div>설정</div><div class="hit" data-say="② 업그레이드" style="font-weight:700">업그레이드</div></div>
+            <div class="me hit" data-say="① 내 이름" style="margin-bottom:26px"><u>나</u>내 이름</div>
+          </div>
+          <div class="plan">
+            <span style="font-weight:700;font-size:15px">요금제 고르기</span>
+            <span class="imp" style="color:var(--red)">Pro</span>
+            <span style="font-size:14px;color:var(--soft)">월 20달러 + 부가세</span>
+            <span class="btnm dark hit" data-say="③ 결제" style="margin-top:4px">Pro 선택</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step" id="s3">
+      <div>
+        <div class="head"><div class="num">3</div><h2>생성기를 내 계정에 복사하기</h2></div>
+        <ol class="do">
+          <li>아래 링크를 <span class="imp">크롬 주소창</span>에 붙여 넣어 열어요.<br><small style="color:var(--faint)">카톡 안에서 바로 열지 마세요.</small></li>
+          <li>화면 맨 위 줄의 <span class="imp">복사(사본 만들기)</span>를 눌러요.</li>
+          <li>이제 내 계정에 <b>'내 생성기'</b>가 생겼어요. 앞으로는 이걸로 연습해요.</li>
+        </ol>
+        <div class="link">
+          <code id="gl">https://claude.ai/artifact/JpUE3XrivQEiw3nj9VEdEp</code>
+          <button type="button" id="cp">링크 복사</button>
+        </div>
+        <p class="small" id="cpNote" aria-live="polite"></p>
+      </div>
+      <div class="scr" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><div class="url">claude.ai/artifact/JpUE3…</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:2px solid var(--line);font-size:15px;font-weight:700">
+          <span>전자책 생성기 연습용</span>
+          <span class="btnm hit" data-say="여기를 눌러요">복사</span>
+        </div>
+        <div class="body" style="background:#111;color:#e8c547;min-height:190px;padding-top:40px">
+          <div style="font-family:'Black Han Sans',sans-serif;font-size:30px;line-height:1.1">전자책 생성기 <span style="font-size:15px;border:2px solid #e8c547;border-radius:6px;padding:1px 6px;vertical-align:middle">연습용</span></div>
+          <div style="height:5px;width:46px;background:#e8c547;margin:12px 0 14px"></div>
+          <div class="ln" style="background:#333;width:80%"></div><div class="ln" style="background:#333;width:60%;margin-top:8px"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step" id="s4">
+      <div>
+        <div class="head"><div class="num">4</div><h2>처음 한 번만 '허용' 누르기</h2></div>
+        <ol class="do">
+          <li>'내 생성기'에서 처음 버튼을 누르면 <b>AI 사용을 허용할지 묻는 창</b>이 떠요.</li>
+          <li><span class="imp">허용</span>을 눌러 주세요. 한 번만 하면 돼요.</li>
+        </ol>
+        <div class="tip"><b>그래도 안 되면</b> 이것만 확인하세요.<br>왼쪽 아래 내 이름 → 설정 → 기능 → <b>"AI 기반 아티팩트" 켜기</b></div>
+      </div>
+      <div class="scr" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><div class="url">내 생성기</div></div>
+        <div class="body" style="background:var(--paper)">
+          <div class="dlg">
+            <p>이 페이지가 AI를 쓰도록<br>허용할까요?</p>
+            <div class="row"><span class="btnm">거부</span><span class="btnm dark hit" data-say="허용!">허용</span></div>
+          </div>
+          <div class="tgl" style="margin-top:34px"><span>AI 기반 아티팩트</span><span class="sw"></span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step" id="s5">
+      <div>
+        <div class="head"><div class="num">5</div><h2>01번부터 순서대로 누르기</h2></div>
+        <ul class="flow">
+          <li><span class="k">01</span><div><b>팔리는 주제</b>관심 분야 하나 체크 → <span class="imp">'팔리는 주제 10개 생성'</span> → 마음에 드는 주제 고르기</div></li>
+          <li><span class="k">02</span><div><b>주제 리서치</b>리서치 수준 <span class="imp">'보통'</span> → '주제 리서치 하기'</div></li>
+          <li><span class="k">03</span><div><b>목차 설계</b>리서치를 바탕으로 목차가 나와요</div></li>
+          <li><span class="k">04</span><div><b>원고 집필</b>목차대로 원고를 뽑아요</div></li>
+          <li><span class="k">05</span><div><b>최종 탈고</b>원고를 다듬고 <span class="imp">'DOCX(워드)로 저장'</span>을 누르면 끝!</div></li>
+        </ul>
+      </div>
+      <div class="scr" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><div class="url">내 생성기</div></div>
+        <div class="body">
+          <div class="tabs">
+            <div class="hit" data-say="여기서 시작" style="outline-offset:3px"><span>01</span>팔리는 주제</div>
+            <div><span>02</span>주제 리서치</div>
+            <div><span>03</span>목차 설계</div>
+            <div><span>04</span>원고 집필</div>
+            <div><span>05</span>최종 탈고</div>
+            <div class="lock"><span>06</span>표지 · 잠김</div>
+          </div>
+          <p style="margin:40px 0 0;font-size:15px;color:var(--soft)"><b style="color:var(--red)">06번(표지 디자인)부터는 잠겨 있어요.</b><br>디자인과 광고는 본 프로그램에서 해요.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="step" id="s6" style="grid-template-columns:minmax(0,1fr)">
+      <div>
+        <div class="head"><div class="num">6</div><h2>이것만 알아 두세요</h2></div>
+        <div class="facts">
+          <div class="fact"><h3>작업은 <span class="imp">자동 저장</span>돼요</h3><p>창을 닫았다 열어도 그대로 있어요. (같은 컴퓨터, 같은 크롬일 때)</p></div>
+          <div class="fact"><h3>다른 컴퓨터에서 이어 하려면</h3><p><b>'작업 파일로 저장'</b>을 눌러 두고, 다른 컴퓨터에서 '작업 파일 불러오기'를 눌러요.</p></div>
+          <div class="fact"><h3><span class="imp">"사용량 한도"</span>가 뜨면</h3><p>몇 시간 쉬었다가 이어서 하면 돼요. 써 둔 원고는 안 날아가요.</p></div>
+          <div class="fact"><h3>하루 <span class="imp">1권</span> 정도가 적당해요</h3><p>주제 뽑기만 하는 건 마음껏 눌러도 괜찮아요.</p></div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="band end">
+  <div class="wrap">
+    <p>충분히 연습해 보시고<br><b>본 프로그램</b>에서 실전으로 가세요.</p>
+  </div>
+</section>
+
+<script>
+{
+  const btn = document.getElementById("cp"), note = document.getElementById("cpNote"), url = document.getElementById("gl").textContent.trim();
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(url); note.textContent = "링크를 복사했어요. 크롬 주소창에 붙여 넣으세요."; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById("gl")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); note.textContent = "자동 복사가 막혔어요. 파랗게 선택된 링크를 길게 눌러 복사하세요."; }
+  });
+}
+</script>
