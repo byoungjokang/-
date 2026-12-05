@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1000px;height:1414px;overflow:hidden}
+.c{position:relative;width:1000px;height:1414px;overflow:hidden;
+ background:radial-gradient(ellipse at 30% 20%,#f3e7cf 0%,#e8d6b4 55%,#d9c197 100%);font-family:'Nanum Myeongjo',serif;color:#3a2618}
+.grain{position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply}
+.edge{position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(110,70,30,.35)}
+.ruled{position:absolute;left:0;right:0;top:640px;bottom:0;
+ background:repeating-linear-gradient(to bottom,transparent 0 47px,rgba(80,110,150,.28) 47px 49px)}
+.margin{position:absolute;top:0;bottom:0;left:120px;width:2px;background:rgba(180,70,60,.45)}
+.top{position:absolute;left:150px;top:96px;font-family:'Nanum Pen Script';font-size:44px;color:#7a5235;transform:rotate(-2deg)}
+.title{position:absolute;left:150px;right:80px;top:180px;font-weight:800;font-size:78px;line-height:1.28;letter-spacing:-2px}
+.title em{font-style:normal;color:#a3402c}
+.rule{position:absolute;left:150px;top:500px;width:120px;height:3px;background:#3a2618}
+.sub{position:absolute;left:150px;right:80px;top:530px;font-family:'Noto Sans KR';font-weight:500;font-size:28px;line-height:1.6;color:#5b4030;letter-spacing:-.5px}
+.note{position:absolute;left:190px;top:760px;width:640px;padding:46px 54px 50px;background:#fbf6ea;
+ box-shadow:0 18px 40px rgba(60,35,15,.28),0 2px 0 rgba(0,0,0,.05);transform:rotate(-3deg);
+ background-image:repeating-linear-gradient(to bottom,transparent 0 55px,rgba(80,110,150,.22) 55px 57px)}
+.note p{font-family:'Nanum Pen Script';font-size:52px;line-height:57px;color:#2f2a6b}
+.note .d{font-size:38px;color:#8a6a50;margin-bottom:0}
+.tape{position:absolute;width:170px;height:46px;background:rgba(230,215,170,.75);top:-20px;left:240px;transform:rotate(4deg);box-shadow:0 2px 4px rgba(0,0,0,.08)}
+svg.staff{position:absolute;left:0;top:1120px;width:1000px;height:220px}
+.foot{position:absolute;left:150px;bottom:62px;font-family:'Noto Sans KR';font-size:22px;letter-spacing:6px;color:#7a5235;font-weight:700}
+</style></head><body><div class="c">
+<svg class="grain" width="1000" height="1414"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .15  0 0 0 .6 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<div class="ruled"></div><div class="margin"></div><div class="edge"></div>
+<div class="top">1994년, 엄마의 가계부</div>
+<div class="title">엄마의 낡은 일기장을<br><em>3일 만에</em> 감동 음원으로<br>선물하는 법</div>
+<div class="rule"></div>
+<div class="sub">부모님 칠순·팔순 잔치에서<br>눈물 터지는 AI 헌정곡 제작기</div>
+<div class="note"><div class="tape"></div>
+<p class="d">맨 뒷장에 꾹꾹 눌러 쓴 메모</p>
+<p>오늘도 애들 등록금 때문에<br>가슴이 멨다. 그래도 웃는 얼굴<br>보니 힘이 난다.</p></div>
+<svg class="staff" viewBox="0 0 1000 220">
+ <g stroke="#3a2618" stroke-opacity=".55" stroke-width="2">
+  <line x1="120" y1="60" x2="1000" y2="40"/><line x1="120" y1="80" x2="1000" y2="60"/><line x1="120" y1="100" x2="1000" y2="80"/><line x1="120" y1="120" x2="1000" y2="100"/><line x1="120" y1="140" x2="1000" y2="120"/></g>
+ <g fill="#a3402c">
+  <ellipse cx="560" cy="122" rx="13" ry="9" transform="rotate(-20 560 122)"/><rect x="571" y="62" width="3" height="58"/>
+  <ellipse cx="660" cy="96" rx="13" ry="9" transform="rotate(-20 660 96)"/><rect x="671" y="36" width="3" height="58"/>
+  <ellipse cx="740" cy="104" rx="13" ry="9" transform="rotate(-20 740 104)"/><rect x="751" y="44" width="3" height="58"/><rect x="671" y="36" width="83" height="8" transform="skewY(4)" transform-origin="671 36"/>
+  <ellipse cx="850" cy="74" rx="13" ry="9" transform="rotate(-20 850 74)"/><rect x="861" y="14" width="3" height="58"/></g>
+</svg>
+<div class="foot">AI 헌정곡 제작기</div>
+</div></body></html>
