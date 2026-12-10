@@ -1,0 +1,268 @@
+<title>전자책 주제 진단표</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE everyday: 수강생이 자기 주제를 스스로 채점하는 진단표
+   IDEA 학원 채점지: 빨간 번호 6개, 통과·애매·탈락 도장
+   PICTURE 맨 위 6칸 채점판이 실제로 눌리고 판정이 바로 나옴
+   COLOUR 흰 바탕, 검정, 어두운 빨강 하나 + 판정용 초록·주황
+   TYPE Black Han Sans + Noto Sans KR
+   LAYOUT 채점판 → 6가지 테스트 카드(질문·확인법·탈락 예·고친 예) → 전부 통과한 예시 */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--soft:#444;--faint:#777;--line:#e4e4e4;--red:#a8151b;--redw:#f6eaea;--paper:#f6f6f6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding-block:clamp(28px,5vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,.num,.imp{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400}
+h1{font-size:clamp(30px,7vw,54px);line-height:1.12;letter-spacing:-.02em;margin:0 0 14px}
+h1 b{color:var(--red);font-weight:400}
+.lead{font-size:19px;color:var(--soft);margin:0 0 6px}
+.small{font-size:14px;color:var(--faint);margin:6px 0 0}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:26px}
+.strip a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:10px 4px;font-weight:700;font-size:14px;text-align:center;line-height:1.3}
+.strip a span{font-family:"Black Han Sans",sans-serif;font-size:26px;color:var(--red);line-height:1}
+@media(max-width:600px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,4vw,44px);align-items:start;padding-block:34px;border-top:3px solid var(--ink)}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.num{flex:none;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px}
+h2{font-size:clamp(26px,5vw,34px);line-height:1.2;margin:0}
+ol.do{margin:6px 0 0;padding-left:1.3em}
+ol.do li{margin:8px 0}
+.imp{color:var(--red);font-size:1.08em}
+.tip{margin-top:14px;border-left:5px solid var(--red);background:var(--redw);padding:12px 16px;border-radius:0 10px 10px 0;font-size:17px}
+.tip b{color:var(--red)}
+/* 화면 그림 */
+.scr{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.bar{display:flex;align-items:center;gap:8px;background:var(--paper);border-bottom:2px solid var(--ink);padding:9px 12px;font-size:14px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#cfcfcf;flex:none}
+.url{flex:1;background:#fff;border:1px solid #ccc;border-radius:20px;padding:3px 12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body{padding:16px;position:relative;min-height:220px}
+.btnm{display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:10px;padding:8px 14px;font-weight:700;font-size:16px;background:#fff;color:var(--ink);white-space:nowrap}
+.btnm.dark{background:var(--ink);color:#fff}
+.hit{position:relative;outline:4px solid var(--red);outline-offset:5px;border-radius:12px}
+.hit::after{content:attr(data-say);position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 14px);background:var(--red);color:#fff;font-size:14px;font-weight:700;padding:4px 10px;border-radius:8px;white-space:nowrap}
+.side{display:flex;flex-direction:column;gap:10px;width:46%;border-right:2px dashed var(--line);padding-right:12px;min-height:200px;justify-content:space-between}
+.row{display:flex;gap:14px}
+.ln{height:10px;border-radius:5px;background:#e9e9e9}
+.me{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.me u{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.menu{border:2px solid var(--ink);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;font-size:15px;background:#fff}
+.menu div{padding:4px 8px;border-radius:6px}
+.plan{flex:1;border:2px solid var(--ink);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.plan .imp{font-size:26px;line-height:1}
+.dlg{max-width:300px;margin:18px auto 30px;border:2px solid var(--ink);border-radius:14px;padding:16px;text-align:center;background:#fff;box-shadow:0 10px 0 rgba(0,0,0,.08)}
+.dlg p{margin:0 0 14px;font-weight:700;font-size:16px}
+.dlg .row{justify-content:center}
+.tgl{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;font-weight:700;font-size:16px}
+.sw{width:52px;height:30px;border-radius:15px;background:var(--red);position:relative;flex:none}
+.sw::after{content:"";position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 6px}
+.tabs div{border:2px solid var(--ink);border-radius:10px;padding:8px 6px;font-size:14px;font-weight:700;line-height:1.3}
+.tabs div span{display:block;font-family:"Black Han Sans",sans-serif;color:var(--red);font-size:18px}
+.tabs div.lock{border-style:dashed;color:#aaa}
+.tabs div.lock span{color:#bbb}
+.flow{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.flow li{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.flow li:last-child{border-bottom:0}
+.flow .k{font-family:"Black Han Sans",sans-serif;font-size:26px;color:var(--red);line-height:1.2}
+.flow b{display:block}
+.flow ul{margin:0;padding:0}
+.link{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:3px solid var(--red);border-radius:14px;padding:14px;margin-top:14px;background:#fff}
+.link code{flex:1 1 220px;font:700 16px/1.4 "Noto Sans KR",sans-serif;overflow-wrap:anywhere;color:var(--ink)}
+.link button{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:10px;padding:10px 16px;background:var(--red);color:#fff;cursor:pointer;min-height:44px}
+.link button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.shot{position:relative;background:#0c0c0b;line-height:0}
+.shot img{display:block;width:100%;height:auto;opacity:.55}
+.dock{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;line-height:1.4}
+.pop{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:700;color:var(--ink);min-width:108px}
+.pop div{padding:5px 10px;border-radius:6px}
+.arw{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.arw i{width:12px;height:12px;border-left:3px solid var(--ink);border-top:3px solid var(--ink);transform:translateY(3px) rotate(45deg)}
+.hit.say-r::after{left:calc(100% + 16px);top:50%;transform:translateY(-50%)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}}
+.fact{border:2px solid var(--ink);border-radius:14px;padding:16px}
+.fact h3{margin:0 0 6px;font-size:19px}
+.fact p{margin:0;color:var(--soft);font-size:17px}
+.end{border-top:3px solid var(--ink);text-align:center}
+.end p{font-family:"Black Han Sans",sans-serif;font-size:clamp(26px,5vw,36px);line-height:1.3;margin:0}
+.end p b{color:var(--red);font-weight:400}
+.tests{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);padding-block:30px;border-top:3px solid var(--ink)}
+@media(max-width:760px){.t{grid-template-columns:minmax(0,1fr)}}
+.q{font-size:20px;font-weight:700;margin:4px 0 10px}
+.how{margin:0;padding-left:1.2em}.how li{margin:6px 0}
+.bad,.good{border:2px solid var(--ink);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:#fff}
+.bad{border-color:var(--red)}
+.tag{display:inline-block;font-size:13px;font-weight:900;padding:2px 10px;border-radius:6px;margin-bottom:6px;color:#fff;background:var(--red)}
+.good .tag{background:#1f6f3a}
+.ttl{font-weight:900;font-size:18px;line-height:1.45;margin:0 0 6px}
+.why{margin:0;font-size:16px;color:var(--soft)}
+.board{border:3px solid var(--ink);border-radius:16px;padding:18px;margin-top:22px;background:#fff}
+.board h2{font-size:clamp(22px,4vw,28px);margin:0 0 4px}
+.row6{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row6:last-of-type{border-bottom:0}
+.row6 b{font-size:16px}.row6 b span{font-family:"Black Han Sans",sans-serif;color:var(--red);margin-right:6px}
+.pick{display:flex;gap:6px}
+.pick button{font:inherit;font-weight:700;font-size:15px;min-height:44px;min-width:58px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+.pick button[aria-pressed=true][data-v="2"]{background:#1f6f3a;border-color:#1f6f3a;color:#fff}
+.pick button[aria-pressed=true][data-v="1"]{background:#b86b00;border-color:#b86b00;color:#fff}
+.pick button[aria-pressed=true][data-v="0"]{background:var(--red);border-color:var(--red);color:#fff}
+.pick button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:520px){.row6{grid-template-columns:minmax(0,1fr)}.pick button{flex:1}}
+.verdict{margin-top:14px;border-radius:12px;padding:14px 16px;font-weight:700;font-size:18px;background:var(--paper)}
+.verdict b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:24px;display:block;margin-bottom:2px}
+.reset{font:inherit;font-size:14px;border:0;background:none;color:var(--faint);text-decoration:underline;cursor:pointer;margin-top:8px;min-height:44px}
+.sent{border:3px dashed var(--red);border-radius:14px;padding:16px;font-size:18px;line-height:1.9;margin-top:14px}
+.sent u{text-decoration:none;border-bottom:2px solid var(--red);padding:0 4px;font-weight:700}
+.pass{border-top:3px solid var(--ink);padding-block:30px}
+.ptab{overflow-x:auto}
+.ptab table{width:100%;border-collapse:collapse;font-size:16px;min-width:0}
+.ptab th,.ptab td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.ptab th{width:110px;white-space:nowrap}
+.ptab td.ok{color:#1f6f3a;font-weight:900;white-space:nowrap;width:56px}
+</style>
+
+<section class="band">
+  <div class="wrap">
+    <h1>내 주제, <b>팔릴까?</b><br>6가지로 직접 채점해요</h1>
+    <p style="font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-size:clamp(22px,4.4vw,30px);line-height:1.3;margin:0 0 16px">원고 쓰기 전에 이것부터! <span style="display:inline-block;color:#fff;background:var(--red);font-size:.62em;padding:3px 10px;border-radius:8px;vertical-align:middle">수강생 전용 · 외부유출 금지</span></p>
+    <p class="lead">좋은 주제인지는 느낌이 아니라 <b>기준</b>으로 봐요. 아래 6가지를 내 주제에 하나씩 대 보고, 바로 아래 채점판에 눌러 보세요.</p>
+    <p class="lead">"탈락"이 나와도 괜찮아요. 주제를 버리는 게 아니라 <b>더 팔리는 쪽으로 쪼개는</b> 거예요.</p>
+
+    <div class="board" aria-live="polite">
+      <h2>내 주제 채점판</h2>
+      <p class="small" style="margin:0 0 8px">항목마다 통과 · 애매 · 탈락을 눌러요. 아래 카드에 확인하는 방법이 있어요.</p>
+      <div class="row6" data-i="1"><b><span>1</span>한 문장</b><div class="pick" role="group" aria-label="한 문장 판정"><button type="button" data-v="2" aria-pressed="false">통과</button><button type="button" data-v="1" aria-pressed="false">애매</button><button type="button" data-v="0" aria-pressed="false">탈락</button></div></div><div class="row6" data-i="2"><b><span>2</span>시장</b><div class="pick" role="group" aria-label="시장 판정"><button type="button" data-v="2" aria-pressed="false">통과</button><button type="button" data-v="1" aria-pressed="false">애매</button><button type="button" data-v="0" aria-pressed="false">탈락</button></div></div><div class="row6" data-i="3"><b><span>3</span>경쟁</b><div class="pick" role="group" aria-label="경쟁 판정"><button type="button" data-v="2" aria-pressed="false">통과</button><button type="button" data-v="1" aria-pressed="false">애매</button><button type="button" data-v="0" aria-pressed="false">탈락</button></div></div><div class="row6" data-i="4"><b><span>4</span>내 무기</b><div class="pick" role="group" aria-label="내 무기 판정"><button type="button" data-v="2" aria-pressed="false">통과</button><button type="button" data-v="1" aria-pressed="false">애매</button><button type="button" data-v="0" aria-pressed="false">탈락</button></div></div><div class="row6" data-i="5"><b><span>5</span>대체재</b><div class="pick" role="group" aria-label="대체재 판정"><button type="button" data-v="2" aria-pressed="false">통과</button><button type="button" data-v="1" aria-pressed="false">애매</button><button type="button" data-v="0" aria-pressed="false">탈락</button></div></div><div class="row6" data-i="6"><b><span>6</span>지속성</b><div class="pick" role="group" aria-label="지속성 판정"><button type="button" data-v="2" aria-pressed="false">통과</button><button type="button" data-v="1" aria-pressed="false">애매</button><button type="button" data-v="0" aria-pressed="false">탈락</button></div></div>
+      <div class="verdict" id="vd"><b>6개를 다 눌러 주세요</b><span id="vdt">아직 0개 눌렀어요.</span></div>
+      <button type="button" class="reset" id="rs">처음부터 다시</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="head" style="margin-top:6px"><div class="num" style="background:var(--ink)">✎</div><h2>먼저 한 문장부터 써 보세요</h2></div>
+    <div class="sent">(<u>누가</u>)가 (<u>어떤 상황에서</u>) (<u>뭐가 안 돼서</u>) 힘들 때, (<u>무슨 방법</u>)으로 (<u>어떤 결과</u>)를 얻는 법</div>
+    <p class="small">이 다섯 칸이 다 차야 1번을 통과해요. 그다음 2~6번으로 가세요.</p>
+    <div class="tests" style="margin-top:20px">
+    <article class="t" id="t1">
+      <div>
+        <div class="head"><div class="num">1</div><h2>한 문장</h2></div>
+        <p class="q">"(누가) (어떤 상황에서) (뭐가 안 돼서) (어떤 결과를) (무슨 방법으로)"가 한 문장으로 나오나요?</p>
+        <ol class="how"><li>다섯 칸을 직접 채워 보세요.</li><li>빈칸이 두 개 이상이면 아직 주제가 아니라 분야예요.</li><li>책 설명과 제목이 같은 사람을 가리키는지도 보세요.</li></ol>
+      </div>
+      <div>
+        <div class="bad"><span class="tag">탈락 예시</span><p class="ttl">50대를 위한 행복한 노후 준비</p><p class="why">누가 50대인 건 알지만, 어떤 상황인지, 뭐가 막혔는지, 어떤 결과인지가 다 비어 있어요. '행복한'은 결과가 아니라 느낌이에요.</p></div>
+        <div class="good"><span class="tag">이렇게 고치면</span><p class="ttl">국민연금만 바라보는 55세 직장인이, 퇴직 전 3년 동안 월 50만 원 부수입 통로를 만드는 법</p><p class="why">누가, 상황, 결핍, 결과가 숫자까지 들어갔어요.</p></div>
+      </div>
+    </article>
+    <article class="t" id="t2">
+      <div>
+        <div class="head"><div class="num">2</div><h2>시장</h2></div>
+        <p class="q">이 고민에 실제로 돈을 쓰는 사람이 있나요?</p>
+        <ol class="how"><li>크몽·클래스101에서 비슷한 주제를 검색해요.</li><li>비슷한 상품의 판매 수와 후기 수를 적어요.</li><li>네이버 지식인에 같은 질문이 올라와 있는지 봐요.</li></ol>
+      </div>
+      <div>
+        <div class="bad"><span class="tag">탈락 예시</span><p class="ttl">MBTI별로 고르는 반려식물 키우기</p><p class="why">재미있지만, 이걸 몰라서 괴로운 사람이 거의 없어요. 비슷한 상품을 찾아보면 후기가 0~3개뿐이에요.</p></div>
+        <div class="good"><span class="tag">이렇게 고치면</span><p class="ttl">1년에 화분 3개씩 죽이는 초보가, 물 주는 날 하나만 정해서 6개월 살리는 법</p><p class="why">'자꾸 죽인다'는 진짜 고민이 들어갔어요. 고민이 있어야 돈을 써요.</p></div>
+      </div>
+    </article>
+    <article class="t" id="t3">
+      <div>
+        <div class="head"><div class="num">3</div><h2>경쟁</h2></div>
+        <p class="q">검색 5분이면 공짜로 다 나오는 내용 아닌가요?</p>
+        <ol class="how"><li>유튜브와 네이버 블로그에 같은 제목으로 검색해 보세요.</li><li>첫 화면에 비슷한 내용이 쭉 나오면 위험해요.</li><li>공짜 정보에 없는 '나만의 것'을 한 줄로 적어 보세요.</li></ol>
+      </div>
+      <div>
+        <div class="bad"><span class="tag">탈락 예시</span><p class="ttl">자취생 간단 요리 레시피 30선</p><p class="why">레시피 모음은 유튜브와 블로그에 이미 넘쳐요. 돈 내고 살 이유가 없어요.</p></div>
+        <div class="good"><span class="tag">이렇게 고치면</span><p class="ttl">퇴근 후 30분, 장 한 번으로 5일 버티는 자취생 1주 식단표</p><p class="why">레시피가 아니라 '장보기부터 5일 식단까지 짜 주는 표'라서 공짜 정보와 달라요.</p></div>
+      </div>
+    </article>
+    <article class="t" id="t4">
+      <div>
+        <div class="head"><div class="num">4</div><h2>내 무기</h2></div>
+        <p class="q">왜 하필 '내가' 써야 하나요?</p>
+        <ol class="how"><li>내 경험, 성과, 자격을 한 줄로 적어요.</li><li>숫자로 말할 수 있으면 더 좋아요. (기간, 금액, 점수)</li><li>아직 없으면 '직접 해 보고 기록하며 쓰기'로 정해요.</li></ol>
+      </div>
+      <div>
+        <div class="bad"><span class="tag">탈락 예시</span><p class="ttl">주식 초보 탈출 완벽 가이드 (저자: 주식 3개월 차)</p><p class="why">독자는 '이 사람 말대로 하면 되나?'를 봐요. 성과도 경험도 없으면 믿을 이유가 없어요.</p></div>
+        <div class="good"><span class="tag">이렇게 고치면</span><p class="ttl">주식으로 2년간 500만 원 잃은 직장인이, 잃지 않는 원칙 5개를 세우고 1년 버틴 기록</p><p class="why">실패 경험도 숫자로 말하면 무기가 돼요. 같은 처지 독자가 가장 공감해요.</p></div>
+      </div>
+    </article>
+    <article class="t" id="t5">
+      <div>
+        <div class="head"><div class="num">5</div><h2>대체재</h2></div>
+        <p class="q">이 고민이 생기면 독자가 제일 먼저 돈을 쓰는 곳이 어디인가요?</p>
+        <ol class="how"><li>독자 입장에서 '나라면 어디에 돈을 쓸까?'를 적어 보세요.</li><li>레슨, 학원, 병원, 전문가처럼 더 확실한 해결책이 있으면 위험해요.</li><li>전자책이 그 해결책보다 나은 점을 한 줄로 적어 보세요.</li></ol>
+      </div>
+      <div>
+        <div class="bad"><span class="tag">탈락 예시</span><p class="ttl">혼자서도 되는 수영 자유형 25m 완주법</p><p class="why">수영이 안 되면 사람들은 수영 강습을 끊어요. 몸으로 배우는 건 책으로 해결된다는 기대가 낮아요.</p></div>
+        <div class="good"><span class="tag">이렇게 고치면</span><p class="ttl">수영 강습 3개월째 제자리인 40대가, 강습 사이 집에서 하는 호흡 연습 루틴</p><p class="why">강습을 대신하지 않고 강습을 '돕는' 자리로 옮겼어요. 이미 돈 쓰는 사람에게 파는 거예요.</p></div>
+      </div>
+    </article>
+    <article class="t" id="t6">
+      <div>
+        <div class="head"><div class="num">6</div><h2>지속성</h2></div>
+        <p class="q">1년 내내 찾는 고민인가요?</p>
+        <ol class="how"><li>이 고민을 찾는 달을 적어 보세요.</li><li>특정 달에만 찾으면 1년 중 대부분은 안 팔려요.</li><li>해마다 법이나 제도가 바뀌어서 다시 써야 하는지도 보세요.</li></ol>
+      </div>
+      <div>
+        <div class="bad"><span class="tag">탈락 예시</span><p class="ttl">올해 종합소득세 신고 꿀팁</p><p class="why">5월 한 달만 찾아요. 해마다 세법이 바뀌어서 매년 고쳐 써야 하고, 그 시즌엔 무료 정보가 쏟아져요.</p></div>
+        <div class="good"><span class="tag">이렇게 고치면</span><p class="ttl">프리랜서 3년 차가, 1년 내내 쓰는 수입·지출 기록 습관으로 세금 걱정 없이 사는 법</p><p class="why">신고 '방법'이 아니라 1년 내내 하는 '습관'으로 옮기니 계절을 안 타요.</p></div>
+      </div>
+    </article>
+    </div>
+
+    <section class="pass">
+      <div class="head"><div class="num" style="background:#1f6f3a">✓</div><h2>6개 다 통과한 예시</h2></div>
+      <p class="ttl" style="font-size:20px">"처음 팀장이 된 30대가, 팀원 1:1 면담 때 할 말이 막막할 때 바로 꺼내 쓰는 질문 대본 30"</p>
+      <div class="ptab"><table>
+        <tr><th>① 한 문장</th><td class="ok">통과</td><td>누가(첫 팀장 30대), 상황(1:1 면담), 결핍(할 말이 막막함), 방법(질문 대본), 결과(바로 꺼내 씀)가 다 있어요.</td></tr>
+        <tr><th>② 시장</th><td class="ok">통과</td><td>새 팀장은 해마다 생기고, 면담은 피할 수 없는 일이라 고민이 진짜예요.</td></tr>
+        <tr><th>③ 경쟁</th><td class="ok">통과</td><td>리더십 이론은 많아도, 면담 자리에서 바로 읽는 '대본'은 드물어요.</td></tr>
+        <tr><th>④ 내 무기</th><td class="ok">통과</td><td>팀장 경험이나 면담을 직접 해 본 기록이 있으면 돼요. (저자에 따라 달라요)</td></tr>
+        <tr><th>⑤ 대체재</th><td class="ok">통과</td><td>면담 하나 때문에 코칭을 받는 사람은 드물어요. 전자책이 가장 빠르고 싼 해결책이에요.</td></tr>
+        <tr><th>⑥ 지속성</th><td class="ok">통과</td><td>승진은 1년 내내 생기고, 면담도 1년 내내 해요.</td></tr>
+      </table></div>
+      <p class="small">예시 주제는 이해를 돕기 위해 만든 것이에요. ④ 내 무기는 쓰는 사람의 실제 경험에 따라 달라져요.</p>
+    </section>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="wrap">
+    <p>느낌 말고 <b>기준</b>으로.<br>탈락은 끝이 아니라 쪼개라는 신호예요.</p>
+  </div>
+</section>
+
+<script>
+{
+  const KEY = "topic-check-v1";
+  const rows = [...document.querySelectorAll(".row6")];
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { st = {}; }
+  const vd = document.getElementById("vd");
+  function paint() {
+    rows.forEach(r => r.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(st[r.dataset.i] === b.dataset.v))));
+    const vals = rows.map(r => st[r.dataset.i]).filter(v => v != null);
+    const fail = vals.filter(v => v === "0").length, mid = vals.filter(v => v === "1").length;
+    let t, d, bg;
+    if (vals.length < rows.length) { t = "6개를 다 눌러 주세요"; d = `아직 ${vals.length}개 눌렀어요.`; bg = "var(--paper)"; }
+    else if (fail === 0 && mid === 0) { t = "출발해도 좋아요"; d = "6개 모두 통과했어요. 이 주제로 목차를 짜러 가세요."; bg = "#e6f2ea"; }
+    else if (fail === 0) { t = "다듬으면 좋아요"; d = `애매한 항목 ${mid}개만 카드의 '이렇게 고치면'처럼 다듬어 보세요.`; bg = "#fbf0dc"; }
+    else if (fail === 1) { t = "고쳐서 다시 채점"; d = "탈락 1개. 그 카드의 '이렇게 고치면'을 보고 주제를 쪼개서 다시 채점해요."; bg = "#f6eaea"; }
+    else { t = "주제를 바꿔 보세요"; d = `탈락 ${fail}개. 이 주제는 팔기 어려워요. 내 경험(④)에서 다른 고민을 찾아보세요.`; bg = "#f6eaea"; }
+    vd.style.background = bg; vd.innerHTML = ""; const b = document.createElement("b"); b.textContent = t; const s = document.createElement("span"); s.textContent = d; vd.append(b, s);
+  }
+  rows.forEach(r => r.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    st[r.dataset.i] = st[r.dataset.i] === b.dataset.v ? undefined : b.dataset.v;
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+    paint();
+  }));
+  document.getElementById("rs").addEventListener("click", () => { st = {}; try { localStorage.removeItem(KEY); } catch (e) {} paint(); });
+  paint();
+}
+</script>
