@@ -213,6 +213,8 @@ h1 b,.big b,.end p b{font-weight:800}
 .del{font:inherit;font-size:14px;border:0;background:none;color:var(--faint);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
 .steps5{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .arrow{font-weight:800;color:var(--red);font-size:17px;padding-left:6px}
+.why2{border-left:5px solid var(--red);background:var(--redw);border-radius:0 12px 12px 0;padding:10px 14px;font-size:16px}
+.why2 p{margin:4px 0}.why2 b{color:var(--red);margin-right:6px}
 .chk{margin:0;padding-left:1.3em;font-size:17px;line-height:1.7;border:2px solid var(--ink);border-radius:14px;padding:12px 16px 12px 2.2em;background:#fff}
 </style>
 <section class="band">
@@ -270,11 +272,15 @@ h1 b,.big b,.end p b{font-weight:800}
     <article class="rule one">
       <div>
         <div class="head"><div class="num">4</div><h2>고른 제목 다듬기</h2></div>
-        <p class="q">섞어서 마음에 든 제목에 <b>상식을 깨는 한 줄</b>을 부제로 붙이고, 사람들이 정말 찾는지 확인해요.</p>
+        <p class="q">섞어서 마음에 든 제목을 다듬어요. <b>대상은 넓게</b>, <b>방법은 사람들이 돈 내고 사고 싶은 말</b>로 바꾸고, <b>상식을 깨는 한 줄</b>을 부제로 붙여요. 그다음 사람들이 정말 찾는지 확인해요.</p>
         <div class="steps5">
           <div class="ex"><span class="tag" style="background:var(--ink)">조합한 제목</span><p class="ttl">회의 때마다 말이 막히는 첫 팀장을 위한, 1분 안에 끝내는 말하기 대본</p></div>
-          <div class="arrow">↓ 상식을 깨는 한 줄 붙이기</div>
-          <div class="ex"><span class="tag">다듬은 제목</span><p class="ttl">회의 때마다 말이 막히는 첫 팀장을 위한 1분 말하기 대본</p><p class="why">부제: 말을 잘하려고 하지 마세요. 진짜 문제는 말이 아니라 '순서'예요.</p></div>
+          <div class="arrow">↓ 대상은 넓게, 방법은 사고 싶은 말로, 상식을 깨는 한 줄 붙이기</div>
+          <div class="ex"><span class="tag">다듬은 제목</span><p class="ttl">회의 때마다 말이 막히는 사람들을 위한 스피치 테크닉</p><p class="why">부제: 말을 잘하려고 하지 마세요. 진짜 문제는 말이 아니라 '순서'예요.</p></div>
+          <div class="why2">
+            <p><b>첫 팀장 → 사람들</b> 팀장이 되는 사람은 소수예요. 333개를 팔려면 대상이 넓어야 해요. 회의 때 말이 막히는 사람은 훨씬 많아요.</p>
+            <p><b>1분 말하기 대본 → 스피치 테크닉</b> '대본'은 돈 내고 사고 싶은 말이 아니에요. 사람들이 배우고 싶어 하는 말로 바꿔요.</p>
+          </div>
           <div class="arrow">↓ 니즈 확인하기</div>
           <ul class="chk">
             <li>유튜브에 "회의 말하기"를 쳐서 조회수 30만 회 넘는 영상이 많은지</li>
@@ -313,9 +319,9 @@ h1 b,.big b,.end p b{font-weight:800}
   const BINS = [
     { k: "when", name: "언제", hint: "어떤 상황에서", w: ["회의 때마다", "소개팅에서", "시댁 모임에서", "카톡 답장을 기다릴 때", "아이에게 화가 날 때", "팀원 면담 때", "부탁을 받을 때", "이별 후", "부부 싸움 때", "첫 출근 날"] },
     { k: "pain", name: "뭐가 안 돼서", hint: "어떤 결핍", w: ["말이 막히는", "애프터를 못 받는", "거절을 못 하는", "불안해지는", "화내고 후회하는", "할 말이 막막한", "같은 말만 반복하는", "말실수가 두려운"] },
-    { k: "who", name: "누가", hint: "대상", w: ["30대 남자", "3년 차 직장인", "며느리", "연애 초보", "엄마", "첫 팀장", "사회초년생", "맞벌이 부부"] },
+    { k: "who", name: "누가", hint: "대상", w: ["사람들", "30대 남자", "3년 차 직장인", "며느리", "연애 초보", "엄마", "첫 팀장", "사회초년생", "맞벌이 부부"] },
     { k: "gain", name: "어떤 결과", hint: "얻는 것", w: ["1분 안에 끝내는", "애프터를 받는", "웃으며 거절하는", "30일 만에 정리하는", "같은 싸움을 끝내는", "먼저 말을 거는"] },
-    { k: "how", name: "무슨 방법", hint: "방법·도구", w: ["말하기 대본", "대화법", "질문 30", "7일 연습", "대화 규칙", "대화 루틴"] }
+    { k: "how", name: "무슨 방법", hint: "방법·도구", w: ["스피치 테크닉", "말하기 대본", "대화법", "질문 30", "7일 연습", "대화 규칙", "대화 루틴"] }
   ];
   const KEY = "mix-v1";
   let st = { pick: {}, extra: {} };
