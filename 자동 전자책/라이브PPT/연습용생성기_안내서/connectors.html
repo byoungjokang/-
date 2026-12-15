@@ -1,0 +1,259 @@
+<title>커넥터 연결 안내</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE everyday: 40~50대 수강생이 따라 하는 커넥터 연결 안내
+   IDEA 연습용 생성기 안내서와 같은 한 장짜리 따라하기 종이
+   PICTURE 단계마다 단순한 화면 그림, 누를 곳에 빨간 동그라미
+   COLOUR 흰 바탕, 검정 글씨, 빨강 하나
+   TYPE Black Han Sans + Noto Sans KR
+   LAYOUT 위 5단계 띠, 아래 단계 카드. 넓은 화면은 글 왼쪽 그림 오른쪽 */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--soft:#444;--faint:#777;--line:#e4e4e4;--red:#a8151b;--redw:#f6eaea;--paper:#f6f6f6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding-block:clamp(28px,5vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,.num,.imp{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400}
+h1{font-size:clamp(30px,7vw,54px);line-height:1.12;letter-spacing:-.02em;margin:0 0 14px}
+h1 b{color:var(--red);font-weight:400}
+.lead{font-size:19px;color:var(--soft);margin:0 0 6px}
+.small{font-size:14px;color:var(--faint);margin:6px 0 0}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:26px}
+.strip a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:10px 4px;font-weight:700;font-size:14px;text-align:center;line-height:1.3}
+.strip a span{font-family:"Black Han Sans",sans-serif;font-size:26px;color:var(--red);line-height:1}
+@media(max-width:600px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,4vw,44px);align-items:start;padding-block:34px;border-top:3px solid var(--ink)}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.num{flex:none;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px}
+h2{font-size:clamp(26px,5vw,34px);line-height:1.2;margin:0}
+ol.do{margin:6px 0 0;padding-left:1.3em}
+ol.do li{margin:8px 0}
+.imp{color:var(--red);font-size:1.08em}
+.tip{margin-top:14px;border-left:5px solid var(--red);background:var(--redw);padding:12px 16px;border-radius:0 10px 10px 0;font-size:17px}
+.tip b{color:var(--red)}
+/* 화면 그림 */
+.scr{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.bar{display:flex;align-items:center;gap:8px;background:var(--paper);border-bottom:2px solid var(--ink);padding:9px 12px;font-size:14px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#cfcfcf;flex:none}
+.url{flex:1;background:#fff;border:1px solid #ccc;border-radius:20px;padding:3px 12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body{padding:16px;position:relative;min-height:220px}
+.btnm{display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:10px;padding:8px 14px;font-weight:700;font-size:16px;background:#fff;color:var(--ink);white-space:nowrap}
+.btnm.dark{background:var(--ink);color:#fff}
+.hit{position:relative;outline:4px solid var(--red);outline-offset:5px;border-radius:12px}
+.hit::after{content:attr(data-say);position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 14px);background:var(--red);color:#fff;font-size:14px;font-weight:700;padding:4px 10px;border-radius:8px;white-space:nowrap}
+.side{display:flex;flex-direction:column;gap:10px;width:46%;border-right:2px dashed var(--line);padding-right:12px;min-height:200px;justify-content:space-between}
+.row{display:flex;gap:14px}
+.ln{height:10px;border-radius:5px;background:#e9e9e9}
+.me{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.me u{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.menu{border:2px solid var(--ink);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;font-size:15px;background:#fff}
+.menu div{padding:4px 8px;border-radius:6px}
+.plan{flex:1;border:2px solid var(--ink);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.plan .imp{font-size:26px;line-height:1}
+.dlg{max-width:300px;margin:18px auto 30px;border:2px solid var(--ink);border-radius:14px;padding:16px;text-align:center;background:#fff;box-shadow:0 10px 0 rgba(0,0,0,.08)}
+.dlg p{margin:0 0 14px;font-weight:700;font-size:16px}
+.dlg .row{justify-content:center}
+.tgl{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;font-weight:700;font-size:16px}
+.sw{width:52px;height:30px;border-radius:15px;background:var(--red);position:relative;flex:none}
+.sw::after{content:"";position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 6px}
+.tabs div{border:2px solid var(--ink);border-radius:10px;padding:8px 6px;font-size:14px;font-weight:700;line-height:1.3}
+.tabs div span{display:block;font-family:"Black Han Sans",sans-serif;color:var(--red);font-size:18px}
+.tabs div.lock{border-style:dashed;color:#aaa}
+.tabs div.lock span{color:#bbb}
+.flow{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.flow li{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.flow li:last-child{border-bottom:0}
+.flow .k{font-family:"Black Han Sans",sans-serif;font-size:26px;color:var(--red);line-height:1.2}
+.flow b{display:block}
+.flow ul{margin:0;padding:0}
+.link{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:3px solid var(--red);border-radius:14px;padding:14px;margin-top:14px;background:#fff}
+.link code{flex:1 1 220px;font:700 16px/1.4 "Noto Sans KR",sans-serif;overflow-wrap:anywhere;color:var(--ink)}
+.link button{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:10px;padding:10px 16px;background:var(--red);color:#fff;cursor:pointer;min-height:44px}
+.link button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.shot{position:relative;background:#0c0c0b;line-height:0}
+.shot img{display:block;width:100%;height:auto;opacity:.55}
+.dock{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;line-height:1.4}
+.pop{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:700;color:var(--ink);min-width:108px}
+.pop div{padding:5px 10px;border-radius:6px}
+.arw{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.arw i{width:12px;height:12px;border-left:3px solid var(--ink);border-top:3px solid var(--ink);transform:translateY(3px) rotate(45deg)}
+.hit.say-r::after{left:calc(100% + 16px);top:50%;transform:translateY(-50%)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}}
+.fact{border:2px solid var(--ink);border-radius:14px;padding:16px}
+.fact h3{margin:0 0 6px;font-size:19px}
+.fact p{margin:0;color:var(--soft);font-size:17px}
+.end{border-top:3px solid var(--ink);text-align:center}
+.end p{font-family:"Black Han Sans",sans-serif;font-size:clamp(26px,5vw,36px);line-height:1.3;margin:0}
+.end p b{color:var(--red);font-weight:400}
+.strip.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:600px){.strip.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;min-height:56px;border-radius:14px;background:var(--red);color:#fff;font-weight:900;font-size:19px;text-decoration:none;padding:12px 18px;text-align:center}
+.go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.go small{font-weight:500;font-size:14px;opacity:.9}
+.card2{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px;background:#fff}
+.logo{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:"Black Han Sans",sans-serif;font-size:20px;color:#fff;flex:none}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:600px){.why{grid-template-columns:minmax(0,1fr)}}
+.ok{display:inline-flex;align-items:center;gap:6px;color:#1a7f37;font-weight:700;font-size:15px}
+.ok::before{content:"";width:10px;height:10px;border-radius:50%;background:#1a7f37}
+</style>
+
+<section class="band">
+  <div class="wrap">
+    <h1>리서치에 <b>진짜 자료</b> 넣기<br>커넥터 연결 안내</h1>
+    <p style="font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-size:clamp(22px,4.4vw,30px);line-height:1.3;margin:0 0 16px">딱 한 번만 해 두면 끝! <span style="display:inline-block;color:#fff;background:var(--red);font-size:.62em;padding:3px 10px;border-radius:8px;vertical-align:middle">수강생 전용 · 외부유출 금지</span></p>
+    <p class="lead">연결해 두면 02 주제 리서치에 <b>유튜브 실제 댓글</b>과 <b>전 세계 논문</b>이 들어가요.</p>
+    <p class="lead">연결 안 해도 리서치는 돼요. AI가 아는 내용으로만 써질 뿐이에요.</p>
+    <p class="lead"><b>클로드 코드 필요 없어요.</b> PC 크롬에서 claude.ai 로 하시면 돼요.</p>
+    <p class="small">그림은 이해를 돕는 예시예요. 실제 화면과 글자나 위치가 조금 다를 수 있어요.</p>
+    <div class="why">
+      <div class="card2"><span class="logo" style="background:#f2c400;color:#111">P</span><div>PlayMCP (카카오)<br><small style="font-weight:400;color:var(--soft)">유튜브 인기 영상 댓글을 모아 와요</small></div></div>
+      <div class="card2"><span class="logo" style="background:#111">C</span><div>Consensus<br><small style="font-weight:400;color:var(--soft)">실제 논문을 찾아 와요</small></div></div>
+    </div>
+    <nav class="strip five" aria-label="단계 바로가기">
+      <a href="#s1"><span>1</span>도구함 담기</a>
+      <a href="#s2"><span>2</span>PlayMCP 연결</a>
+      <a href="#s3"><span>3</span>Consensus 연결</a>
+      <a href="#s4"><span>4</span>연결 확인</a>
+      <a href="#s5"><span>5</span>리서치 다시</a>
+    </nav>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+
+    <article class="step" id="s1">
+      <div>
+        <div class="head"><div class="num">1</div><h2>PlayMCP 도구함에 유튜브 담기</h2></div>
+        <ol class="do">
+          <li>크롬에서 <span class="imp">playmcp.kakao.com</span> 에 들어가요.</li>
+          <li><span class="imp">카카오 계정으로 로그인</span>해요.</li>
+          <li>검색창에 <b>유튜브</b> 또는 <b>YouTube</b>를 쳐요.</li>
+          <li>유튜브 도구를 눌러 들어가서 <span class="imp">'도구함에 담기'</span>를 눌러요.</li>
+        </ol>
+        <div class="tip"><b>이걸 빼먹으면</b> 연결은 돼도 유튜브 댓글을 못 가져와요. 꼭 먼저 담아 주세요.</div>
+        <a class="go" href="https://playmcp.kakao.com" target="_blank" rel="noopener">PlayMCP 사이트 열기</a>
+      </div>
+      <div class="scr" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><div class="url">playmcp.kakao.com</div></div>
+        <div class="body">
+          <div style="display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:24px;padding:8px 14px;font-size:15px"><span style="color:var(--faint)">검색</span><b>유튜브</b></div>
+          <div class="card2" style="margin-top:16px"><span class="logo" style="background:#a8151b">▶</span><div style="flex:1">YouTube 도구<br><small style="font-weight:400;color:var(--soft)">영상 검색 · 댓글</small></div></div>
+          <div style="text-align:right;margin-top:18px"><span class="btnm dark hit" data-say="도구함에 담기">도구함에 담기</span></div>
+          <div style="height:34px"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step" id="s2">
+      <div>
+        <div class="head"><div class="num">2</div><h2>클로드에 PlayMCP 연결하기</h2></div>
+        <ol class="do">
+          <li>claude.ai 에 로그인된 크롬에서 아래 <span class="imp">빨간 버튼</span>을 눌러요.</li>
+          <li>PlayMCP 화면에서 <span class="imp">연결(Connect)</span>을 눌러요.</li>
+          <li>카카오 로그인 창이 뜨면 로그인하고 <span class="imp">동의</span>를 눌러요.</li>
+        </ol>
+        <div class="tip"><b>비밀번호 넣기 전에</b> 주소창이 <b>kakao.com</b> 인지 한 번 보세요.</div>
+        <a class="go" href="https://claude.ai/directory/34269403-d1cc-468f-8c0d-4bd01e8042c8" target="_blank" rel="noopener">클로드에 PlayMCP 연결하기 <small>(바로가기)</small></a>
+        <p class="small">버튼이 안 열리면: claude.ai 왼쪽 메뉴 → 사용자 지정(Customize) → 커넥터(Connectors) → + → 'PlayMCP' 검색</p>
+      </div>
+      <div class="scr" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><div class="url">claude.ai · 커넥터</div></div>
+        <div class="body">
+          <div class="card2"><span class="logo" style="background:#f2c400;color:#111">P</span><div style="flex:1">PlayMCP<br><small style="font-weight:400;color:var(--soft)">KAKAO · 로그인 필요</small></div></div>
+          <div style="text-align:right;margin-top:18px"><span class="btnm dark hit" data-say="연결 누르기">연결</span></div>
+          <div class="dlg" style="margin-top:48px;margin-bottom:6px"><p>카카오 로그인</p><div class="row"><span class="btnm hit" data-say="동의">동의하고 계속</span></div></div>
+          <div style="height:30px"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step" id="s3">
+      <div>
+        <div class="head"><div class="num">3</div><h2>클로드에 Consensus 연결하기</h2></div>
+        <ol class="do">
+          <li>아래 <span class="imp">빨간 버튼</span>을 눌러요.</li>
+          <li>Consensus 화면에서 <span class="imp">연결(Connect)</span>을 눌러요.</li>
+          <li>Consensus 로그인 창이 뜨면 로그인해요. 계정이 없으면 <b>가입</b>부터 해요.</li>
+          <li><span class="imp">허용</span>을 누르면 끝이에요.</li>
+        </ol>
+        <a class="go" href="https://claude.ai/directory/65247229-f0c7-49df-9044-fcbb8b3894c6" target="_blank" rel="noopener">클로드에 Consensus 연결하기 <small>(바로가기)</small></a>
+        <p class="small">버튼이 안 열리면: claude.ai 왼쪽 메뉴 → 사용자 지정(Customize) → 커넥터(Connectors) → + → 'Consensus' 검색</p>
+      </div>
+      <div class="scr" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><div class="url">claude.ai · 커넥터</div></div>
+        <div class="body">
+          <div class="card2"><span class="logo" style="background:#111">C</span><div style="flex:1">Consensus<br><small style="font-weight:400;color:var(--soft)">논문 검색 · 로그인 필요</small></div></div>
+          <div style="text-align:right;margin-top:18px"><span class="btnm dark hit" data-say="연결 누르기">연결</span></div>
+          <div class="dlg" style="margin-top:48px;margin-bottom:6px"><p>Claude가 Consensus를<br>쓰도록 허용할까요?</p><div class="row"><span class="btnm">취소</span><span class="btnm dark hit" data-say="허용">허용</span></div></div>
+          <div style="height:30px"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step" id="s4">
+      <div>
+        <div class="head"><div class="num">4</div><h2>잘 연결됐는지 확인하기</h2></div>
+        <ol class="do">
+          <li>claude.ai 왼쪽 메뉴 → <span class="imp">사용자 지정 → 커넥터</span>로 가요.</li>
+          <li>내 커넥터 목록에 <b>PlayMCP</b>와 <b>Consensus</b>가 보이면 성공이에요.</li>
+          <li>옆에 <b>'연결'</b> 버튼이 아직 남아 있으면 연결이 안 된 거예요. 다시 눌러 주세요.</li>
+        </ol>
+      </div>
+      <div class="scr" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><div class="url">claude.ai · 내 커넥터</div></div>
+        <div class="body" style="display:flex;flex-direction:column;gap:12px">
+          <b style="font-size:17px">내 커넥터</b>
+          <div class="card2"><span class="logo" style="background:#f2c400;color:#111">P</span><div style="flex:1">PlayMCP</div><span class="ok">연결됨</span></div>
+          <div class="card2"><span class="logo" style="background:#111">C</span><div style="flex:1">Consensus</div><span class="ok">연결됨</span></div>
+          <p style="margin:6px 0 0;font-size:15px;color:var(--soft)">둘 다 보이면 성공!</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="step" id="s5">
+      <div>
+        <div class="head"><div class="num">5</div><h2>내 생성기에서 리서치 다시 하기</h2></div>
+        <ol class="do">
+          <li>복제해 둔 <b>'내 생성기'</b>를 열어요. (새로고침 한 번)</li>
+          <li>02 주제 리서치에서 <b>유튜브 실제 댓글</b>, <b>전 세계 논문</b>이 체크돼 있는지 봐요.</li>
+          <li><span class="imp">'주제 리서치 하기'</span>를 눌러요.</li>
+          <li>커넥터를 써도 되는지 묻는 창이 뜨면 <span class="imp">허용</span>!</li>
+        </ol>
+        <div class="tip">리서치가 끝나면 아래 <b>'모은 유튜브 자료 보기'</b>, <b>'찾은 논문 보기'</b>가 생겨요. 이게 보이면 진짜 자료가 들어간 거예요.</div>
+      </div>
+      <div class="scr" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><div class="url">내 생성기 · 02 주제 리서치</div></div>
+        <div class="body" style="display:flex;flex-direction:column;gap:10px">
+          <div class="tgl" style="font-size:15px"><span>☑ 유튜브 실제 댓글 모으기</span></div>
+          <div class="tgl" style="font-size:15px"><span>☑ 전 세계 논문 검색</span></div>
+          <div style="margin-top:8px"><span class="btnm dark hit" data-say="누르고 허용!">주제 리서치 하기</span></div>
+          <div style="height:34px"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="step" id="s6" style="grid-template-columns:minmax(0,1fr)">
+      <div>
+        <div class="head"><div class="num" style="background:var(--ink)">?</div><h2>그래도 "가져오지 못했어요"가 뜨면</h2></div>
+        <div class="facts">
+          <div class="fact"><h3><span class="imp">30분 뒤</span> 다시 눌러 보기</h3><p>상대 서비스가 잠깐 불안정할 때도 이 문구가 떠요.</p></div>
+          <div class="fact"><h3>유튜브가 <span class="imp">도구함</span>에 있는지</h3><p>1단계로 돌아가서 PlayMCP 도구함에 유튜브 도구가 담겨 있는지 확인해요.</p></div>
+          <div class="fact"><h3>연결 <span class="imp">끊었다가 다시</span></h3><p>사용자 지정 → 커넥터 → PlayMCP(또는 Consensus) → 연결 해제 → 다시 연결</p></div>
+          <div class="fact"><h3>안 돼도 <span class="imp">괜찮아요</span></h3><p>리서치는 AI 지식으로 끝까지 만들어져요. 연습하는 데는 문제없어요.</p></div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="band end">
+  <div class="wrap">
+    <p>한 번만 연결해 두면<br>리서치가 <b>진짜 자료</b>로 채워져요.</p>
+  </div>
+</section>

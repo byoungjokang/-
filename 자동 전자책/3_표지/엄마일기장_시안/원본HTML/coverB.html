@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1000px;height:1414px;overflow:hidden}
+.c{position:relative;width:1000px;height:1414px;overflow:hidden;color:#f5ecd8;font-family:'Noto Serif KR',serif;
+ background:radial-gradient(ellipse at 50% 46%,#24335a 0%,#141f3d 45%,#0a1128 100%)}
+.frame{position:absolute;inset:44px;border:1.5px solid rgba(214,177,106,.75)}
+.frame2{position:absolute;inset:56px;border:1px solid rgba(214,177,106,.35)}
+.eyebrow{position:absolute;top:130px;width:100%;text-align:center;font-family:'Noto Sans KR';font-weight:500;font-size:24px;letter-spacing:12px;color:#d6b16a}
+.dots{position:absolute;top:176px;width:100%;text-align:center;color:#d6b16a;letter-spacing:14px;font-size:14px}
+.title{position:absolute;top:236px;width:100%;text-align:center;font-weight:900;font-size:76px;line-height:1.32;letter-spacing:-2px}
+.title .g{color:#e6c37c}
+.wave{position:absolute;left:90px;right:90px;top:640px;height:260px;display:flex;align-items:center;justify-content:space-between}
+.wave i{display:block;width:6px;border-radius:3px;background:linear-gradient(#f0d48e,#b98b3e)}
+.medal{position:absolute;left:50%;top:770px;transform:translate(-50%,-50%);width:200px;height:200px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#22305a,#0e1733);border:2px solid #d6b16a;box-shadow:0 0 0 10px rgba(10,17,40,.9),0 0 0 11px rgba(214,177,106,.45),0 0 60px rgba(214,177,106,.25);
+ display:flex;flex-direction:column;align-items:center;justify-content:center}
+.medal b{font-family:'Gowun Batang';font-size:58px;color:#e6c37c;font-weight:700;letter-spacing:2px;line-height:1}
+.medal s{text-decoration:none;font-family:'Noto Sans KR';font-size:18px;letter-spacing:6px;color:#d6b16a;margin-top:10px}
+.sub{position:absolute;top:1010px;width:100%;text-align:center;font-family:'Gowun Batang';font-size:34px;line-height:1.6;color:#efe3c8}
+.line{position:absolute;top:1160px;left:50%;width:70px;height:2px;margin-left:-35px;background:#d6b16a}
+.foot{position:absolute;bottom:120px;width:100%;text-align:center;font-family:'Noto Sans KR';font-size:20px;letter-spacing:8px;color:#bfa36a}
+</style></head><body><div class="c">
+<div class="frame"></div><div class="frame2"></div>
+<div class="eyebrow">부모님께 바치는 노래</div>
+<div class="dots">◆</div>
+<div class="title">엄마의 낡은 일기장을<br><span class="g">3일 만에</span> 감동 음원으로<br>선물하는 법</div>
+<div class="wave" id="w"></div>
+<div class="medal"><b>70·80</b><s>칠순 · 팔순</s></div>
+<div class="sub">부모님 칠순·팔순 잔치에서<br>눈물 터지는 AI 헌정곡 제작기</div>
+<div class="line"></div>
+<div class="foot">A TRIBUTE SONG FOR MOM</div>
+</div>
+<script>
+const w=document.getElementById('w');const N=64;
+for(let i=0;i<N;i++){const x=i/(N-1);const d=Math.abs(x-.5);
+ if(d<.13){const s=document.createElement('i');s.style.visibility='hidden';s.style.height='4px';w.appendChild(s);continue}
+ const env=Math.pow(Math.sin(Math.PI*x),.8);const h=14+env*200*(.45+.55*Math.abs(Math.sin(i*1.7)*Math.cos(i*.53)));
+ const s=document.createElement('i');s.style.height=h+'px';s.style.opacity=(.5+env*.5).toFixed(2);w.appendChild(s)}
+</script></body></html>

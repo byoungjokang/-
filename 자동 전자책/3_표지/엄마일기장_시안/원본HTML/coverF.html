@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@500;700;900&family=VT323&display=block" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{width:1000px;height:1414px;overflow:hidden}.c{position:relative;width:1000px;height:1414px;overflow:hidden}
+.c{background:linear-gradient(180deg,#fbf3ec,#f3e2d8);font-family:'Nanum Myeongjo',serif;color:#3b2326}
+.eyebrow{position:absolute;top:110px;width:100%;text-align:center;font-family:'Nanum Pen Script';font-size:54px;color:#b0303a}
+.title{position:absolute;top:200px;width:100%;text-align:center;font-weight:800;font-size:70px;line-height:1.32;letter-spacing:-2px}
+.title em{font-style:normal;color:#b0303a}
+.flower{position:absolute;left:50%;top:540px;width:500px;height:596px;margin-left:-250px}
+.sub{position:absolute;bottom:100px;width:100%;text-align:center;font-family:'Gowun Batang';font-size:32px;line-height:1.6;color:#5a3a3c}
+.ribbon{position:absolute;left:50%;top:960px;transform:translateX(-50%) rotate(-3deg);background:#b0303a;color:#fff6ee;font-family:'Gowun Batang';font-weight:700;font-size:28px;padding:10px 34px;letter-spacing:4px;box-shadow:0 6px 14px rgba(120,20,30,.25)}
+</style></head><body><div class="c">
+<div class="eyebrow">고마워요, 엄마</div>
+<div class="title">엄마의 낡은 일기장을<br><em>3일 만에</em> 감동 음원으로<br>선물하는 법</div>
+<svg class="flower" viewBox="0 0 520 620" id="fl"></svg>
+<div class="ribbon">어버이 은혜</div>
+<div class="sub">부모님 칠순·팔순 잔치에서<br>눈물 터지는 AI 헌정곡 제작기</div>
+</div><script>
+const s=document.getElementById('fl'),NS='http://www.w3.org/2000/svg';
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);s.appendChild(e);return e};
+el('path',{d:'M260 300 C255 420 250 500 262 620',stroke:'#4f7a4a','stroke-width':9,fill:'none','stroke-linecap':'round'});
+el('path',{d:'M258 470 C200 440 160 450 130 480 C175 470 215 475 256 490Z',fill:'#5f8c57'});
+el('path',{d:'M262 420 C320 385 365 392 395 420 C350 414 305 420 264 440Z',fill:'#5f8c57'});
+el('path',{d:'M222 300 Q260 380 298 300 L290 340 Q260 370 230 340Z',fill:'#5f8c57'});
+const cols=['#8e1f2b','#a8283a','#c23848','#d4505f','#e27783'];
+for(let r=0;r<5;r++){const n=9+r*2,R=118-r*22,cy=210-r*12;
+ for(let i=0;i<n;i++){const a=(i/n)*Math.PI*2+r*.4;const x=260+Math.cos(a)*R*.95,y=cy+Math.sin(a)*R*.55;
+  el('ellipse',{cx:x,cy:y,rx:46-r*4,ry:30-r*2,fill:cols[r],transform:'rotate('+(a*57.3+90)+' '+x+' '+y+')',opacity:.95,stroke:'#fbe9e9','stroke-width':1.5})}}
+</script></body></html>
