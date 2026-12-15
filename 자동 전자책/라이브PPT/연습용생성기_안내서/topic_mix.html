@@ -161,10 +161,10 @@ h1,h2,.num,.imp,.big,.three div,.end p,.strip a span{font-weight:800}
 h1 b,.big b,.end p b{font-weight:800}
 .lead,.q,.why,body{font-weight:400}
 .rule.one{grid-template-columns:minmax(0,1fr)}
-.flow5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:22px}
+.flow5{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
 .flow5 div{border:2px solid var(--ink);border-radius:12px;padding:10px 4px;text-align:center;font-weight:800;font-size:15px;line-height:1.3}
 .flow5 span{display:block;color:var(--red);font-size:24px}
-@media(max-width:520px){.flow5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.flow5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ten{margin:8px 0 0;padding-left:1.6em;font-size:17px;line-height:1.6}
 .ten li{padding:5px 0;border-bottom:1px solid var(--line)}
 .bins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
@@ -190,6 +190,7 @@ h1 b,.big b,.end p b{font-weight:800}
 .rt{margin:4px 0 10px;font-size:clamp(19px,3.4vw,24px);font-weight:800;line-height:1.4;color:var(--faint)}
 .rt.on{color:var(--ink)}
 .rbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rbtns.one{grid-template-columns:minmax(0,1fr)}
 .b1,.b2{font:inherit;font-weight:800;font-size:18px;min-height:52px;border-radius:12px;cursor:pointer}
 .b1{background:var(--red);color:#fff;border:0}
 .b2{background:#fff;color:var(--ink);border:2px solid var(--ink)}
@@ -217,10 +218,10 @@ h1 b,.big b,.end p b{font-weight:800}
 <section class="band">
   <div class="wrap">
     <h1>강작가의<br><b>주제 조합법</b></h1>
-    <p style="font-family:'Paperlogy',sans-serif;font-size:clamp(22px,4.4vw,30px);line-height:1.3;margin:0 0 16px;font-weight:800">쪼개고, 섞고, 거르기 <span style="display:inline-block;color:#fff;background:var(--red);font-size:.62em;padding:3px 10px;border-radius:8px;vertical-align:middle">수강생 전용 · 외부유출 금지</span></p>
-    <p class="lead">생성기가 뽑아 준 주제 10개를 <b>그대로 고르지 마세요.</b> 10개 안에 들어 있는 단어들을 쪼개서 다시 섞으면, 훨씬 많은 경우의 수가 생겨요. 그중에서 <b>팔리는 주제 기준</b>에 맞는 것만 남기는 거예요.</p>
+    <p style="font-family:'Paperlogy',sans-serif;font-size:clamp(22px,4.4vw,30px);line-height:1.3;margin:0 0 16px;font-weight:800">쪼개고, 섞고, 다듬기 <span style="display:inline-block;color:#fff;background:var(--red);font-size:.62em;padding:3px 10px;border-radius:8px;vertical-align:middle">수강생 전용 · 외부유출 금지</span></p>
+    <p class="lead">생성기가 뽑아 준 주제 10개를 <b>그대로 고르지 마세요.</b> 10개 안에 들어 있는 단어들을 쪼개서 다시 섞으면, 훨씬 많은 경우의 수가 생겨요. 그중에서 <b>팔리는 주제</b>를 골라 다듬는 거예요.</p>
     <div class="flow5" aria-label="순서">
-      <div><span>1</span>10개 뽑기</div><div><span>2</span>쪼개기</div><div><span>3</span>섞기</div><div><span>4</span>거르기</div><div><span>5</span>다듬기</div>
+      <div><span>1</span>10개 뽑기</div><div><span>2</span>쪼개기</div><div><span>3</span>섞기</div><div><span>4</span>다듬기</div>
     </div>
   </div>
 </section>
@@ -256,35 +257,20 @@ h1 b,.big b,.end p b{font-weight:800}
         <div class="result" aria-live="polite">
           <p class="rl">지금 만든 제목</p>
           <p class="rt" id="mixTitle">칸마다 하나씩 눌러 주세요</p>
-          <div class="rbtns">
-            <button type="button" class="b2" id="shuffle">무작위로 섞기</button>
-            <button type="button" class="b1" id="keep">후보에 담기</button>
+          <div class="rbtns one">
+            <button type="button" class="b1" id="shuffle">무작위로 섞기</button>
           </div>
-          <p class="small" id="keepNote"></p>
         </div>
-        <div class="tip"><b>말이 안 되는 조합도 나와요.</b> 그건 그냥 넘기고, 읽었을 때 "어, 이거 나도 사겠는데?" 싶은 것만 후보에 담으세요. 칸마다 <b>+ 내 단어</b>로 내 주제의 단어를 넣어서 섞어도 돼요.</div>
+        <div class="tip"><b>말이 안 되는 조합도 나와요.</b> 그건 그냥 넘기고, 읽었을 때 "어, 이거 나도 사겠는데?" 싶은 것만 따로 적어 두세요. 칸마다 <b>+ 내 단어</b>로 내 주제의 단어를 넣어서 섞어도 돼요.</div>
       </div>
     </article>
 
-    <article class="rule one">
-      <div>
-        <div class="head"><div class="num">4</div><h2>팔리는 주제 기준으로 거르기</h2></div>
-        <p class="q">담아 둔 후보마다 <b>강작가의 주제 고르는 법 3 + α</b>를 대 봐요. 맞으면 체크하세요. 체크가 가장 많은 후보가 1등이에요.</p>
-        <div class="crit">
-          <div><span>①</span>독자의 이득이 확실한가?</div>
-          <div><span>②</span>3만 원에 333개를 팔 수 있는가?</div>
-          <div><span>③</span>상식을 깨는 해결책인가?</div>
-          <div><span>+α</span>2030·40대를 노리는가?</div>
-        </div>
-        <div id="cands"></div>
-        <p class="small">후보와 체크는 이 브라우저에만 남아요.</p>
-      </div>
-    </article>
+    
 
     <article class="rule one">
       <div>
-        <div class="head"><div class="num">5</div><h2>1등 후보 다듬기</h2></div>
-        <p class="q">1등 후보에 <b>상식을 깨는 한 줄</b>을 부제로 붙이고, 사람들이 정말 찾는지 확인해요.</p>
+        <div class="head"><div class="num">4</div><h2>고른 제목 다듬기</h2></div>
+        <p class="q">섞어서 마음에 든 제목에 <b>상식을 깨는 한 줄</b>을 부제로 붙이고, 사람들이 정말 찾는지 확인해요.</p>
         <div class="steps5">
           <div class="ex"><span class="tag" style="background:var(--ink)">조합한 제목</span><p class="ttl">회의 때마다 말이 막히는 첫 팀장을 위한, 1분 안에 끝내는 말하기 대본</p></div>
           <div class="arrow">↓ 상식을 깨는 한 줄 붙이기</div>
@@ -332,8 +318,8 @@ h1 b,.big b,.end p b{font-weight:800}
     { k: "how", name: "무슨 방법", hint: "방법·도구", w: ["말하기 대본", "대화법", "질문 30", "7일 연습", "대화 규칙", "대화 루틴"] }
   ];
   const KEY = "mix-v1";
-  let st = { pick: {}, extra: {}, cands: [] };
-  try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && typeof s === "object") st = { pick: s.pick || {}, extra: s.extra || {}, cands: Array.isArray(s.cands) ? s.cands : [] }; } catch (e) {}
+  let st = { pick: {}, extra: {} };
+  try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && typeof s === "object") st = { pick: s.pick || {}, extra: s.extra || {} }; } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
   const $ = (id) => document.getElementById(id);
   const words = (b) => b.w.concat(st.extra[b.k] || []);
@@ -382,42 +368,7 @@ h1 b,.big b,.end p b{font-weight:800}
     });
   }
   function showTitle() { const t = title(st.pick); $("mixTitle").textContent = t || "칸마다 하나씩 눌러 주세요"; $("mixTitle").classList.toggle("on", !!t); }
-  $("shuffle").addEventListener("click", () => { BINS.forEach(b => { const w = words(b); st.pick[b.k] = w[Math.floor(Math.random() * w.length)]; }); save(); drawMixer(); showTitle(); $("keepNote").textContent = ""; });
-  $("keep").addEventListener("click", () => {
-    const t = title(st.pick);
-    if (!t) { $("keepNote").textContent = "칸마다 하나씩 먼저 골라 주세요."; return; }
-    if (st.cands.some(c => c.t === t)) { $("keepNote").textContent = "이미 담은 제목이에요."; return; }
-    st.cands.push({ t, c: [false, false, false, false] }); save(); drawCands(); $("keepNote").textContent = "후보에 담았어요. 아래 4번에서 채점해요.";
-  });
-  const CR = ["① 이득", "② 3만 원×333", "③ 상식 파괴", "+α 2030·40"];
-  function drawCands() {
-    const box = $("cands"); box.innerHTML = "";
-    if (!st.cands.length) {
-      box.appendChild(el("p", "empty", "아직 담은 후보가 없어요. 3번에서 마음에 드는 조합을 '후보에 담기'로 담아 오세요. 아래는 예시 후보예요."));
-    }
-    const list = st.cands.length ? st.cands : [
-      { t: "회의 때마다 말이 막히는 첫 팀장을 위한, 1분 안에 끝내는 말하기 대본", c: [true, true, true, true], demo: true },
-      { t: "부탁을 받을 때 거절을 못 하는 사회초년생을 위한, 웃으며 거절하는 7일 연습", c: [true, true, false, true], demo: true },
-      { t: "이별 후 불안해지는 엄마를 위한, 먼저 말을 거는 질문 30", c: [false, false, false, true], demo: true }
-    ];
-    const max = Math.max(...list.map(x => x.c.filter(Boolean).length));
-    list.forEach((x, i) => {
-      const n = x.c.filter(Boolean).length;
-      const card = el("div", "cand" + (n === max && n > 0 ? " best" : "") + (x.demo ? " demo" : ""));
-      const top = el("div", "ctop"); top.appendChild(el("p", "ct", x.t));
-      const sc = el("span", "cs", `${n} / 4`); top.appendChild(sc); card.appendChild(top);
-      const row = el("div", "cr");
-      CR.forEach((name, j) => {
-        const lab = el("label", "cc"); const cb = el("input"); cb.type = "checkbox"; cb.checked = x.c[j]; cb.id = `c_${i}_${j}`; cb.disabled = !!x.demo;
-        cb.addEventListener("change", () => { st.cands[i].c[j] = cb.checked; save(); drawCands(); });
-        lab.append(cb, el("span", "", name)); row.appendChild(lab);
-      });
-      card.appendChild(row);
-      if (n === max && n > 0) card.appendChild(el("p", "crown", x.demo ? "예시 1등 · 체크 4개" : "지금 1등 후보예요"));
-      if (!x.demo) { const del = el("button", "del", "빼기"); del.type = "button"; del.addEventListener("click", () => { st.cands.splice(i, 1); save(); drawCands(); }); card.appendChild(del); }
-      box.appendChild(card);
-    });
-  }
-  drawBins(); drawMixer(); showTitle(); drawCands();
+  $("shuffle").addEventListener("click", () => { BINS.forEach(b => { const w = words(b); st.pick[b.k] = w[Math.floor(Math.random() * w.length)]; }); save(); drawMixer(); showTitle(); });
+  drawBins(); drawMixer(); showTitle();
 }
 </script>
